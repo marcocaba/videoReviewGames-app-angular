@@ -21,6 +21,7 @@ export class RegisterComponent {
   }
 
   register() {
+    console.log('Usuario registrado:', this.nameUser, this.firstPassword);
     this.apiServiceUsers.registerUser(this.nameUser, this.firstPassword, this.secondPassword).subscribe({
       next: response => {
         if (response == "passwordsNotTheSame") {
@@ -38,5 +39,20 @@ export class RegisterComponent {
         console.error(error);
       }
     })
+  }
+
+  togglePasswordVisibility(inputId: string) {
+    const inputElement = document.getElementById(inputId) as HTMLInputElement;
+    const iconElement = document.querySelector(`#${inputId} + .password-toggle`) as HTMLElement;
+
+    if (inputElement.type === 'password') {
+      inputElement.type = 'text';
+      iconElement.classList.remove('fa-eye');
+      iconElement.classList.add('fa-eye-slash'); 
+    } else {
+      inputElement.type = 'password';
+      iconElement.classList.remove('fa-eye-slash');
+      iconElement.classList.add('fa-eye'); // Icono de ojo normal
+    }
   }
 }

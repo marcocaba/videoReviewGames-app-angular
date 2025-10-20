@@ -6,40 +6,42 @@
 }
 
 main {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  position: relative;
-  background-color: rgb(70, 67, 67);
-  overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    background-color: rgb(70, 67, 67);
+    overflow: hidden;
 }
 
 main::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('/img/logo_et.png');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
-  opacity: 0.2;
-  z-index: 0;
-  pointer-events: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/logo_et.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100%;
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
 }
 
 main > * {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 
 form {
     display: flex;
     flex-direction: column;
     background: #fff;
-    text-align: center;
     padding: 20px 25px;
     box-shadow: 0 5px 10px rgba(71, 3, 6, 0.7);
+    border-radius: 8px;
+    max-width: 350px;
+    width: 90%;
 }
 
 form .title {
@@ -47,10 +49,14 @@ form .title {
     font-size: 35px;
     font-weight: 800;
     margin-bottom: 30px;
+    text-align: center; /* Asegura que el título también esté centrado */
 }
 
-form label {
+form > label {
+    display: flex;
+    align-items: center;
     margin-bottom: 35px;
+    width: 100%;
 }
 
 form label .fa-solid {
@@ -66,16 +72,19 @@ form label input {
     border-bottom: solid 1px #ce1d61;
     padding: 0 5px;
     font-size: 18px;
+    flex-grow: 1;
+    min-width: 0;
 }
 
 form label input::placeholder {
     color: rgba(37, 37, 37, 0.5);
 }
 
-
 form .link {
     color: #252525;
     margin-bottom: 15px;
+    text-decoration: none;
+    text-align: center; /* Si el enlace es solo texto, centrarlo */
 }
 
 form button {
@@ -85,4 +94,58 @@ form button {
     padding: 10px 15px;
     cursor: pointer;
     font-size: 20px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background: linear-gradient(to left, #cb232c, #ce1d61);
+}
+
+form button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.input-group label {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.input-group input {
+    flex-grow: 1;
+    padding-right: 40px;
+    outline: none;
+    border: none;
+    color: #252525;
+    border-bottom: solid 1px #ce1d61;
+    padding: 0 5px;
+    font-size: 18px;
+    min-width: 0;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 18px;
+}
+
+.password-toggle:hover {
+    color: #888;
+}
+
+.fa-eye-slash {
+    color: #888;
 }
